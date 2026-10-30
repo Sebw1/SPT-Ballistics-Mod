@@ -2,7 +2,7 @@ using EFT.Ballistics;
 using EFT.InventoryLogic;
 using HarmonyLib;
 
-namespace MyFirstSPTMod
+namespace BallisticsMod
 {
     [HarmonyPatch(typeof(BallisticsCalculator), nameof(BallisticsCalculator.CreateShot))]
     public static class BallisticsPatch

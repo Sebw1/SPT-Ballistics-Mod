@@ -2,11 +2,11 @@
 using HarmonyLib;
 using BepInEx.Logging;
 
-namespace MyFirstSPTMod
+namespace BallisticsMod
 {
     [BepInPlugin(
-        "com.myfirstsptmod.plugin",
-        "My First SPT Mod",
+        "com.BallisticsMod",
+        "Ballistics Mod",
         "1.0.0"
     )]
     public class Plugin : BaseUnityPlugin
@@ -20,7 +20,7 @@ namespace MyFirstSPTMod
             try
             {
                 var harmony = new Harmony(
-                    "com.myfirstsptmod.ballistics"
+                    "com.BallisticsMod.ballistics"
                 );
 
                 Logger.LogInfo("Ballistics Mod: Starting PatchAll");
