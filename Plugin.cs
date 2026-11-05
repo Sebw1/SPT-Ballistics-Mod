@@ -1,13 +1,14 @@
-﻿using BepInEx;
+﻿using System;
+using BepInEx;
 using HarmonyLib;
 using BepInEx.Logging;
 
-namespace BallisticsMod
+namespace ZeroingAndBallisticsImprovements
 {
     [BepInPlugin(
-        "com.BallisticsMod",
-        "Ballistics Mod",
-        "1.0.0"
+        "com.ZeroingAndBallisticsImprovements",
+        "Zeroing and Ballistics Improvements",
+        "0.1.0"
     )]
     public class Plugin : BaseUnityPlugin
     {
@@ -15,58 +16,23 @@ namespace BallisticsMod
         private void Awake()
         {
             LogSource = Logger;
-            Logger.LogInfo("Ballistics Mod: Awake started");
-
             try
             {
+                // Register the user-configured settings
+                ModConfig.Initialize(Config);
+                // Install Harmony patches
                 var harmony = new Harmony(
-                    "com.BallisticsMod.ballistics"
+                    "com.ZeroingAndBallisticsImprovements.ballistics"
                 );
-
-                Logger.LogInfo("Ballistics Mod: Starting PatchAll");
 
                 harmony.PatchAll();
 
-                var targetMethod = AccessTools.Method(
-                    typeof(EFT.Ballistics.BallisticsCalculator),
-                    "CreateShot"
-                );
-
-                if (targetMethod == null)
-                {
-                    Logger.LogError("CreateShot method not found!");
-                }
-                else
-                {
-                    var patchInfo = Harmony.GetPatchInfo(targetMethod);
-
-                    if (patchInfo == null)
-                    {
-                        Logger.LogWarning(
-                            "CreateShot exists, but has no Harmony patches!"
-                        );
-                    }
-                    else
-                    {
-                        Logger.LogInfo(
-                            $"CreateShot patch info: {patchInfo.Postfixes.Count} postfix(es)"
-                        );
-
-                        foreach (var postfix in patchInfo.Postfixes)
-                        {
-                            Logger.LogInfo(
-                                $"Postfix owner: {postfix.owner}"
-                            );
-                        }
-                    }
-                }
-
-                Logger.LogInfo("Ballistics Mod: Patches installed successfully!");
-            }
+                Logger.LogInfo("Zeroing and Ballistics Improvements loaded successfully.");
+            }      
             catch (System.Exception ex)
             {
                 Logger.LogError(
-                    $"Ballistics Mod: Harmony patching failed!\n{ex}"
+                    $"Mod initialization failed: {ex}"
                 );
             }
         }
