@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("02EditDatabase")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("0.0.1.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("0.0.1+69ba11e16bb8db49f9bd92d6e2e67ec810502146")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("0.0.1+6c0468a60b3fdc9f7279f9ee14d4090c7d23d269")]
 [assembly: System.Reflection.AssemblyProductAttribute("02EditDatabase")]
 [assembly: System.Reflection.AssemblyTitleAttribute("02EditDatabase")]
 [assembly: System.Reflection.AssemblyVersionAttribute("0.0.1.0")]
