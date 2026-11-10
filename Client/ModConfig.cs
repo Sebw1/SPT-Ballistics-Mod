@@ -7,6 +7,8 @@ namespace ZeroingAndBallisticsImprovements
         public static ConfigEntry<bool> EnableVelocityScaling = null!;
         public static ConfigEntry<bool> EnableProjectileLogging = null!;
 
+        public static ConfigEntry<bool> EnableDynamicZeroing = null!;
+
         public static void Initialize(ConfigFile config)
         {
             EnableVelocityScaling = config.Bind(
@@ -21,6 +23,13 @@ namespace ZeroingAndBallisticsImprovements
                 "Enable Projectile Logging",
                 false,
                 "Log ammunition velocity, damage, and penetration for each shot"
+            );
+
+            EnableDynamicZeroing = config.Bind(
+                "Zeroing",
+                "Enable Dynamic Zeroing",
+                true,
+                "Automatically Calibrate the weapon's zeroing based on the currently loaded ammunition"
             );
         }
     }

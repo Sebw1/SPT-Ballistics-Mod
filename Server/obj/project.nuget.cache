@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "xl2KiA9lO38=",
+  "dgSpecHash": "hMqnNdPo2Zw=",
   "success": true,
-  "projectFilePath": "c:\\Users\\Wynte\\OneDrive\\Documents\\Coding Projects\\SPT Modding Files\\SPT Ballistics Mod\\Server\\ZeroingAndBallisticsImprovements.Server.csproj",
+  "projectFilePath": "C:\\Users\\Wynte\\OneDrive\\Documents\\Coding Projects\\SPT Modding\\SPT-Ballistics-Mod\\Server\\ZeroingAndBallisticsImprovements.Server.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Wynte\\.nuget\\packages\\fastcloner\\3.5.5\\fastcloner.3.5.5.nupkg.sha512",
     "C:\\Users\\Wynte\\.nuget\\packages\\jetbrains.annotations\\2026.2.0\\jetbrains.annotations.2026.2.0.nupkg.sha512",

@@ -4,7 +4,7 @@
     <TargetFramework>netstandard2.1</TargetFramework>
     <ImplicitUsings>disable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <SptRoot Condition="'$(SptRoot)' == ''">D:\SPT 4.1 DEV</SptRoot>
+    <SptRoot Condition="'$(SptRoot)' == ''">D:\SPT 4.1</SptRoot>
     <DeployRoot Condition="'$(DeployRoot)' == ''">$(SptRoot)</DeployRoot>
   </PropertyGroup>
 
