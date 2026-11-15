@@ -12,20 +12,27 @@ namespace ZeroingAndBallisticsImprovements
         [HarmonyPrefix]
         public static void Prefix(
             Weapon __instance,
-            ref AmmoTemplate ammoTemplate
+            ref AmmoTemplate ammoTemplate,
+            out AmmoTemplate __state
         )
         {
-            if(!ModConfig.EnableDynamicZeroing.Value)
-                return;
+            // Choose the ammo template to use for zeroing calibration
+            AmmoTemplate? selectedAmmo = ZeroingManager.GetLastCalibrationAmmo(__instance);
 
-            // Retrieve the ammunition selected by the weapon
-            AmmoTemplate currentAmmo = __instance.CurrentAmmoTemplate;
+            if(selectedAmmo != null)
+                ammoTemplate = selectedAmmo;
 
-            if(currentAmmo == null)
-                return;
+            // Pass the actual selected template to the postfix
+            __state = ammoTemplate;
+        }
 
-            // Replace the default ammo template with the current ammo template
-            ammoTemplate = currentAmmo;
+        [HarmonyPostfix]
+        public static void Postfix(
+            Weapon __instance,
+            AmmoTemplate __state
+        )
+        {
+            ZeroingManager.RecordCalibration(__instance, __state);
         }
     }
 }

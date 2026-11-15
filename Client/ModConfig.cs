@@ -31,6 +31,14 @@ namespace ZeroingAndBallisticsImprovements
                 true,
                 "Automatically Calibrate the weapon's zeroing based on the currently loaded ammunition"
             );
+
+            EnableDynamicZeroing.SettingChanged += (sender, args) =>
+            {
+                Plugin.LogSource.LogInfo(
+                    "[DynamicZeroing] Dynamic Zeroing is now " +
+                    (EnableDynamicZeroing.Value ? "Enabled" : "Disabled")
+                );
+            };
         }
     }
 }
