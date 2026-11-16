@@ -28,6 +28,10 @@ namespace ZeroingAndBallisticsImprovements
             if(!ModConfig.EnableDynamicZeroing.Value)
                 return;
 
+            // Per Shot Recalibration is only available in Automatic mode
+            if (ModConfig.ZeroingModeSetting.Value != ZeroingMode.Automatic)
+                return;
+
             if(weapon == null || ammo == null)
                 return;
 

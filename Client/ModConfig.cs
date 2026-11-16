@@ -1,4 +1,5 @@
 using BepInEx.Configuration;
+using UnityEngine;
 
 namespace ZeroingAndBallisticsImprovements
 {
@@ -6,9 +7,9 @@ namespace ZeroingAndBallisticsImprovements
     {
         public static ConfigEntry<bool> EnableVelocityScaling = null!;
         public static ConfigEntry<bool> EnableProjectileLogging = null!;
-
         public static ConfigEntry<bool> EnableDynamicZeroing = null!;
-
+        public static ConfigEntry<ZeroingMode> ZeroingModeSetting = null!;
+        public static ConfigEntry<KeyboardShortcut> ManualZeroingKey = null!;
         public static void Initialize(ConfigFile config)
         {
             EnableVelocityScaling = config.Bind(
@@ -32,13 +33,20 @@ namespace ZeroingAndBallisticsImprovements
                 "Automatically Calibrate the weapon's zeroing based on the currently loaded ammunition"
             );
 
-            EnableDynamicZeroing.SettingChanged += (sender, args) =>
-            {
-                Plugin.LogSource.LogInfo(
-                    "[DynamicZeroing] Dynamic Zeroing is now " +
-                    (EnableDynamicZeroing.Value ? "Enabled" : "Disabled")
-                );
-            };
+            ZeroingModeSetting = config.Bind(
+                "Zeroing",
+                "Zeroing Mode",
+                ZeroingMode.Automatic,
+                "Automatic: recalibrate after ammunition change. " +
+                "Manual: recalibrate only when the manual zeroing key is pressed"
+            );
+
+            ManualZeroingKey = config.Bind(
+                "Zeroing",
+                "Manual Zeroing Key",
+                new KeyboardShortcut(KeyCode.Home),
+                "Key to manually adjust the weapon's zeroing for the currently loaded ammo"
+            );
         }
     }
 }

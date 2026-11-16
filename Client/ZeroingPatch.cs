@@ -1,3 +1,4 @@
+
 using EFT.InventoryLogic;
 using HarmonyLib;
 
@@ -16,13 +17,12 @@ namespace ZeroingAndBallisticsImprovements
             out AmmoTemplate __state
         )
         {
-            // Choose the ammo template to use for zeroing calibration
-            AmmoTemplate? selectedAmmo = ZeroingManager.GetLastCalibrationAmmo(__instance);
+            AmmoTemplate? selectedAmmo =
+                ZeroingManager.GetCalibrationAmmo(__instance);
 
-            if(selectedAmmo != null)
+            if (selectedAmmo != null)
                 ammoTemplate = selectedAmmo;
 
-            // Pass the actual selected template to the postfix
             __state = ammoTemplate;
         }
 
@@ -32,7 +32,10 @@ namespace ZeroingAndBallisticsImprovements
             AmmoTemplate __state
         )
         {
-            ZeroingManager.RecordCalibration(__instance, __state);
+            ZeroingManager.RecordCalibration(
+                __instance,
+                __state
+            );
         }
     }
 }
