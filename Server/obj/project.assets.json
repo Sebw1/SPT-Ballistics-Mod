@@ -1085,31 +1085,24 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\Wynte\\.nuget\\packages\\": {},
-    "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
+    "C:\\Users\\Wynte\\.nuget\\packages\\": {}
   },
   "project": {
     "version": "0.1.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\Wynte\\OneDrive\\Documents\\Coding Projects\\SPT Modding\\SPT-Ballistics-Mod\\Server\\ZeroingAndBallisticsImprovements.Server.csproj",
+      "projectUniqueName": "C:\\Users\\Wynte\\OneDrive\\Documents\\Coding Projects\\SPT Modding Files\\SPT Ballistics Mod\\Server\\ZeroingAndBallisticsImprovements.Server.csproj",
       "projectName": "ZeroingAndBallisticsImprovements.Server",
-      "projectPath": "C:\\Users\\Wynte\\OneDrive\\Documents\\Coding Projects\\SPT Modding\\SPT-Ballistics-Mod\\Server\\ZeroingAndBallisticsImprovements.Server.csproj",
+      "projectPath": "C:\\Users\\Wynte\\OneDrive\\Documents\\Coding Projects\\SPT Modding Files\\SPT Ballistics Mod\\Server\\ZeroingAndBallisticsImprovements.Server.csproj",
       "packagesPath": "C:\\Users\\Wynte\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\Wynte\\OneDrive\\Documents\\Coding Projects\\SPT Modding\\SPT-Ballistics-Mod\\Server\\obj\\",
+      "outputPath": "C:\\Users\\Wynte\\OneDrive\\Documents\\Coding Projects\\SPT Modding Files\\SPT Ballistics Mod\\Server\\obj\\",
       "projectStyle": "PackageReference",
-      "fallbackFolders": [
-        "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
-      ],
       "configFilePaths": [
-        "C:\\Users\\Wynte\\AppData\\Roaming\\NuGet\\NuGet.Config",
-        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
-        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        "C:\\Users\\Wynte\\AppData\\Roaming\\NuGet\\NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net10.0"
       ],
       "sources": {
-        "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
         "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {

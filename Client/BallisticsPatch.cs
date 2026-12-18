@@ -2,7 +2,7 @@ using EFT.Ballistics;
 using EFT.InventoryLogic;
 using HarmonyLib;
 
-namespace ZeroingAndBallisticsImprovements
+namespace BallisticsImprovements
 {
     [HarmonyPatch(typeof(BallisticsCalculator), nameof(BallisticsCalculator.CreateShot))]
     public static class BallisticsPatch

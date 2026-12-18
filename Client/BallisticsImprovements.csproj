@@ -39,10 +39,10 @@
   <Target Name="DeployClientMod"
           AfterTargets="Build"
           Condition="'$(DeployRoot)' != ''">
-    <MakeDir Directories="$(DeployRoot)\BepInEx\plugins\ZeroingAndBallisticsImprovements" />
+    <MakeDir Directories="$(DeployRoot)\BepInEx\plugins\BallisticsImprovements" />
     <Copy 
       SourceFiles="$(TargetPath)"
-      DestinationFolder="$(DeployRoot)\BepInEx\plugins\ZeroingAndBallisticsImprovements"
+      DestinationFolder="$(DeployRoot)\BepInEx\plugins\BallisticsImprovements"
       SkipUnchangedFiles="true" />
   </Target>
 
